@@ -1,4 +1,4 @@
-# Fakduai Standard Web
+# Fakduai - Premium Web App Starter Template
 
 <details>
   <summary>Click to View Logs</summary>
@@ -32,7 +32,7 @@ A web frontend for Fakduai Standard Web project
 - Main Framework: Vue3 (Typescript)
 - UI Libs: Vuetify
 - Build Tools: Vite
-- Theme : Materio
+- Theme : Fakduai (Modern & Premium)
 - Test Tools: Vitest
 
 **Recommended VS Code Extensions**
@@ -72,7 +72,7 @@ npm run lint
 
 
 ## Folder Structure
-### [Document](https://demos.themeselection.com/materio-vuetify-vuejs-admin-template/documentation/guide/folder-structure.html)
+### Folder Structure
 
 ```bash
 ├── .vscode
