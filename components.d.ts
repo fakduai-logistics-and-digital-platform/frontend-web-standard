@@ -58,6 +58,11 @@ declare module 'vue' {
     ThemeSwitcher: typeof import('./src/@core/components/ThemeSwitcher.vue')['default']
     TiptapEditor: typeof import('./src/@core/components/TiptapEditor.vue')['default']
     TwoFactorAuthDialog: typeof import('./src/components/dialogs/TwoFactorAuthDialog.vue')['default']
+    UiBadge: typeof import('./src/components/ui/UiBadge.vue')['default']
+    UiButton: typeof import('./src/components/ui/UiButton.vue')['default']
+    UiCard: typeof import('./src/components/ui/UiCard.vue')['default']
+    UiSectionHeader: typeof import('./src/components/ui/UiSectionHeader.vue')['default']
+    UiStatCard: typeof import('./src/components/ui/UiStatCard.vue')['default']
     UserInfoEditDialog: typeof import('./src/components/dialogs/UserInfoEditDialog.vue')['default']
     UserUpgradePlanDialog: typeof import('./src/components/dialogs/UserUpgradePlanDialog.vue')['default']
   }
