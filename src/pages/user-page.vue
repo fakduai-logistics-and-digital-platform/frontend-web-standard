@@ -6,10 +6,9 @@ import { useSEO } from '@/composables/useSEO'
 
 // Configure SEO for this page
 useSEO({
-  title: 'Users Management',
-  description: 'Manage user accounts, roles, and permissions in your admin dashboard',
-  keywords: ['users', 'management', 'admin', 'accounts', 'roles'],
-  noIndex: true, // Admin page - don't index in search engines
+  title: 'Users Management - Admin Dashboard',
+  description: 'Manage user accounts, roles, and permissions in your admin dashboard. View, edit, and control user access with comprehensive user management tools.',
+  keywords: ['users', 'management', 'admin', 'accounts', 'roles', 'permissions', 'dashboard'],
 })
 
 const headers = [

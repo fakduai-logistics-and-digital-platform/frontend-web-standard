@@ -6,10 +6,9 @@ import { useSEO } from '@/composables/useSEO'
 
 // Configure SEO for this page
 useSEO({
-  title: 'Products Management',
-  description: 'Browse and manage product catalog in your admin dashboard',
-  keywords: ['products', 'management', 'admin', 'catalog', 'inventory'],
-  noIndex: true, // Admin page - don't index in search engines
+  title: 'Products Management - Admin Dashboard',
+  description: 'Browse and manage product catalog in your admin dashboard. View, edit, and organize products with comprehensive inventory management tools.',
+  keywords: ['products', 'management', 'admin', 'catalog', 'inventory', 'dashboard', 'e-commerce'],
 })
 
 const headers = [

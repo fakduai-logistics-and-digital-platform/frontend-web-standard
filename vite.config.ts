@@ -6,6 +6,7 @@ import Components from 'unplugin-vue-components/vite'
 import { VueRouterAutoImports, getPascalCaseRouteName } from 'unplugin-vue-router'
 import VueRouter from 'unplugin-vue-router/vite'
 import { defineConfig } from 'vite'
+import viteCompression from 'vite-plugin-compression'
 import VueDevTools from 'vite-plugin-vue-devtools'
 import Layouts from 'vite-plugin-vue-layouts'
 import vuetify from 'vite-plugin-vuetify'
@@ -37,6 +38,7 @@ export default defineConfig({
 
     // Docs: https://github.com/vuetifyjs/vuetify-loader/tree/master/packages/vite-plugin
     vuetify({
+      autoImport: true,
       styles: {
         configFile: 'src/assets/styles/variables/_vuetify.scss',
       },
@@ -77,6 +79,16 @@ export default defineConfig({
     }),
 
     svgLoader(),
+
+    // Compression plugin (gzip and brotli)
+    viteCompression({
+      algorithm: 'gzip',
+      ext: '.gz',
+    }),
+    viteCompression({
+      algorithm: 'brotliCompress',
+      ext: '.br',
+    }),
   ],
   define: { 'process.env': {} },
   resolve: {
@@ -94,6 +106,30 @@ export default defineConfig({
   },
   build: {
     chunkSizeWarningLimit: 5000,
+    cssCodeSplit: true,
+    rollupOptions: {
+      output: {
+        manualChunks: (id) => {
+          // Vendor chunks
+          if (id.includes('node_modules')) {
+            // Separate vuetify into its own chunk
+            if (id.includes('vuetify')) {
+              return 'vuetify'
+            }
+            // Separate chart libraries
+            if (id.includes('apexcharts') || id.includes('chart.js')) {
+              return 'charts'
+            }
+            // Separate tiptap editor
+            if (id.includes('@tiptap')) {
+              return 'editor'
+            }
+            // Other vendors
+            return 'vendor'
+          }
+        },
+      },
+    },
   },
   optimizeDeps: {
     exclude: ['vuetify'],
