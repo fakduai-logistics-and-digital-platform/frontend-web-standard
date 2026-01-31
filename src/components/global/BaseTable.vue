@@ -5,8 +5,10 @@ interface Props {
   headers: any[];
   itemsPerPage: number;
   page: number;
-  isLoading: boolean;
+  isLoading?: boolean;
 }
+
+const PAGE_LIMIT_LIST = [10, 20, 50, 100];
 
 interface Emits {
   (e: "update:options", options: any): void;

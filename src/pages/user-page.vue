@@ -24,6 +24,7 @@ const limit = ref(50)
 const page = ref(1)
 const totalRows = ref(0)
 const userStore = useUserStore();
+const isProcessing = ref(false);
 
 const updateOptions = (options: any) => {
   page.value = options.page;
@@ -33,12 +34,14 @@ const updateOptions = (options: any) => {
 const { getUserParam, dataUsers, errorGetUsers } = storeToRefs(userStore)
 
 const loadData = (async () => {  
+  isProcessing.value = true
   getUserParam.value.pageSize = limit.value
   getUserParam.value.page = page.value
 
   await userStore.userGers()
 
-  totalRows.value = dataUsers.value.totalRows
+  totalRows.value = dataUsers.value?.totalRows ?? 0
+  isProcessing.value = false
 })
 
 onMounted(async () => {
@@ -53,8 +56,8 @@ onMounted(async () => {
       title="Users Management"
     >
       <VCardtext>
-        <BaseTable :headers="headers" :items="dataUsers.users" :total-items="totalRows"
-      :items-per-page="limit" :page="page" @update:options="updateOptions">
+        <BaseTable :headers="headers" :items="dataUsers?.users ?? []" :total-items="totalRows"
+      :items-per-page="limit" :page="page" :is-loading="isProcessing" @update:options="updateOptions">
       <template #item.Username="{ item }">
         <div class="text-h6">
           {{ item.Username }}

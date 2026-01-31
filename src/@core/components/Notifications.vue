@@ -34,6 +34,13 @@ const markAllReadOrUnread = () => {
 }
 
 const totalUnreadNotifications = computed(() => props.notifications.filter(item => !item.isSeen).length)
+
+const toggleRead = (notification: Notification) => {
+  if (notification.isSeen)
+    emit('unread', [notification.id])
+  else
+    emit('read', [notification.id])
+}
 </script>
 
 <template>
@@ -153,7 +160,7 @@ const totalUnreadNotifications = computed(() => props.notifications.filter(item 
                       :class="`${notification.isSeen ? 'visible-in-hover' : ''} ms-1`"
                       size="10"
                       icon="ri-circle-fill"
-                      @click.stop="$emit(notification.isSeen ? 'unread' : 'read', [notification.id])"
+                      @click.stop="toggleRead(notification)"
                     />
 
                     <div style="block-size: 20px; inline-size: 20px;">

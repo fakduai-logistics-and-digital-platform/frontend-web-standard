@@ -5,10 +5,10 @@ import { useTheme } from 'vuetify'
 // @ts-expect-error There won't be declaration file for it
 import { VField, filterFieldProps, makeVFieldProps } from 'vuetify/lib/components/VField/VField'
 
-// @ts-expect-error There won't be declaration file for it
+// @ts-ignore
 import { VInput, makeVInputProps } from 'vuetify/lib/components/VInput/VInput'
 
-// @ts-expect-error There won't be declaration file for it
+// @ts-ignore
 import { filterInputAttrs } from 'vuetify/lib/util/helpers'
 
 import { useConfigStore } from '@core/stores/config'
@@ -19,6 +19,10 @@ defineOptions({
 })
 
 const props = defineProps({
+  modelValue: {
+    type: String,
+    default: '',
+  },
   autofocus: Boolean,
   counter: [Boolean, Number, String] as PropType<true | number | string>,
   counterValue: Function as PropType<(value: any) => number>,
@@ -57,7 +61,7 @@ const attrs = useAttrs()
 
 const [rootAttrs, compAttrs] = filterInputAttrs(attrs)
 
-const { modelValue: _, ...inputProps } = VInput.filterProps(props)
+const { modelValue: _, ...inputProps } = (VInput as any).filterProps(props)
 const fieldProps = filterFieldProps(props)
 
 const refFlatPicker = ref()
@@ -66,8 +70,8 @@ const isCalendarOpen = ref(false)
 const isInlinePicker = ref(false)
 
 // flat picker prop manipulation
-if (compAttrs.config && compAttrs.config.inline) {
-  isInlinePicker.value = compAttrs.config.inline
+if ((compAttrs as any).config && (compAttrs as any).config.inline) {
+  isInlinePicker.value = (compAttrs as any).config.inline
   Object.assign(compAttrs, { altInputClass: 'inlinePicker' })
 }
 
@@ -113,8 +117,8 @@ const emitModelValue = (val: string) => {
   <div class="app-picker-field">
     <VInput
       v-bind="{ ...inputProps, ...rootAttrs }"
-      :model-value="modelValue"
-      :hide-details="props.hideDetails"
+      :model-value="props.modelValue"
+      :hide-details="props.hideDetails as any"
       :class="[{
         'v-text-field--prefixed': props.prefix,
         'v-text-field--suffixed': props.suffix,
@@ -143,7 +147,7 @@ const emitModelValue = (val: string) => {
                 v-if="!isInlinePicker"
                 v-bind="compAttrs"
                 ref="refFlatPicker"
-                :model-value="modelValue"
+                :model-value="props.modelValue"
                 :placeholder="props.placeholder"
                 :readonly="isReadonly.value"
                 class="flat-picker-custom-style"
@@ -156,7 +160,7 @@ const emitModelValue = (val: string) => {
               <!-- simple input for inline prop -->
               <input
                 v-if="isInlinePicker"
-                :value="modelValue"
+                :value="props.modelValue"
                 :placeholder="props.placeholder"
                 :readonly="isReadonly.value"
                 class="flat-picker-custom-style"
@@ -173,7 +177,7 @@ const emitModelValue = (val: string) => {
       v-if="isInlinePicker"
       v-bind="compAttrs"
       ref="refFlatPicker"
-      :model-value="modelValue"
+      :model-value="props.modelValue"
       @update:model-value="emitModelValue"
       @on-open="isCalendarOpen = true"
       @on-close="isCalendarOpen = false"

@@ -9,7 +9,7 @@ import tree3 from "@images/misc/tree3.png";
 
 import { useUserStore } from "@/stores/use-user-store";
 import { storeToRefs } from "pinia";
-import { VForm } from "vuetify/lib/components/index.mjs";
+import { VForm } from "vuetify/components";
 
 definePage({
   meta: {

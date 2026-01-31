@@ -1,3 +1,4 @@
+// @ts-ignore
 import type { Meta, StoryObj } from '@storybook/vue3'
 import UiBadge from '@/components/ui/UiBadge.vue'
 

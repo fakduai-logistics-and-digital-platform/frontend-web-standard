@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import UiCard from './UiCard.vue'
+
 const props = withDefaults(defineProps<{
   label: string
   value: string | number

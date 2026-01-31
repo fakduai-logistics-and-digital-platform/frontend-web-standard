@@ -2,7 +2,12 @@
 import Shepherd from 'shepherd.js'
 import { withQuery } from 'ufo'
 import type { RouteLocationRaw } from 'vue-router'
-import type { SearchResults } from '@db/app-bar-search/types'
+// import type { SearchResults } from '@db/app-bar-search/types'
+
+interface SearchResults {
+  title: string
+  children: Suggestion[]
+}
 import { useConfigStore } from '@core/stores/config'
 
 interface Suggestion {
@@ -194,7 +199,7 @@ const LazyAppBarSearch = defineAsyncComponent(() => import('@core/components/App
     </template>
 
     <!-- search result -->
-    <template #searchResult="{ item }">
+    <template #searchResult="{ item }: { item: any }">
       <VListSubheader class="text-disabled custom-letter-spacing font-weight-regular ps-4">
         {{ item.title }}
       </VListSubheader>
