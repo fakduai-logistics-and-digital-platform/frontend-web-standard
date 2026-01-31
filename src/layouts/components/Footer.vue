@@ -1,22 +1,15 @@
 <template>
-  <div class="h-100 d-flex align-center justify-space-between text-medium-emphasis">
-    <!-- 👉 Footer: left content -->
-    <span class="d-flex align-center">
-      &copy;
-      {{ new Date().getFullYear() }}
-      Made With
-      <VIcon
-        icon="ri-heart-line"
-        color="error"
-        size="1.25rem"
-        class="mx-1"
-      />
-      By <a
-        href="https://themeselection.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-primary ms-1"
-      >Fakduai</a>
+  <div class="flex flex-col md:flex-row items-center justify-between text-gray-600 text-sm  bg-gray-100">
+    <span class="flex items-center mb-2 md:mb-0">
+      © {{ new Date().getFullYear() }} Fakduai. All rights reserved.
+    </span>
+    <span class="flex items-center">
+      Crafted by
+      <v-icon icon="ri-shield-check-line" color="blue" size="20" class="!mx-1" />
+      <a href="https://fakduai.com" target="_blank" rel="noopener noreferrer" class=" hover:underline ml-1">Fakduai
+        Team</a>
     </span>
   </div>
 </template>
+
+<style scoped></style>

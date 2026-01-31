@@ -1,11 +1,17 @@
-import { breakpointsVuetify } from '@vueuse/core'
-import { AppContentLayoutNav, ContentWidth, FooterType, HorizontalNavType, NavbarType } from '@layouts/enums'
-import type { LayoutConfig } from '@layouts/types'
+import { breakpointsVuetify } from "@vueuse/core";
+import {
+  AppContentLayoutNav,
+  ContentWidth,
+  FooterType,
+  HorizontalNavType,
+  NavbarType,
+} from "@layouts/enums";
+import type { LayoutConfig } from "@layouts/types";
 
 export const layoutConfig: LayoutConfig = {
   app: {
-    title: 'my-layout',
-    logo: h('img', { src: '/src/assets/logo.svg' }),
+    title: "my-layout",
+    logo: h("img", { src: "/src/assets/logo.svg" }),
     contentWidth: ContentWidth.Boxed,
     contentLayoutNav: AppContentLayoutNav.Vertical,
     overlayNavFromBreakpoint: breakpointsVuetify.md,
@@ -14,7 +20,7 @@ export const layoutConfig: LayoutConfig = {
     i18n: {
       enable: true,
     },
-    iconRenderer: h('div'),
+    iconRenderer: h("div"),
   },
   navbar: {
     type: NavbarType.Sticky,
@@ -25,19 +31,19 @@ export const layoutConfig: LayoutConfig = {
   },
   verticalNav: {
     isVerticalNavCollapsed: false,
-    defaultNavItemIconProps: { icon: 'ri-circle-line' },
+    defaultNavItemIconProps: { icon: "ri-circle-line" },
   },
   horizontalNav: {
     type: HorizontalNavType.Sticky,
-    transition: 'none',
+    transition: "none",
     popoverOffset: 0,
   },
   icons: {
-    chevronDown: { icon: 'ri-arrow-down-line' },
-    chevronRight: { icon: 'ri-arrow-right-line' },
-    close: { icon: 'ri-close-line' },
-    verticalNavPinned: { icon: 'ri-record-circle-line' },
-    verticalNavUnPinned: { icon: 'ri-circle-line' },
-    sectionTitlePlaceholder: { icon: 'ri-subtract-line' },
+    chevronDown: { icon: "ri-arrow-down-line" },
+    chevronRight: { icon: "ri-arrow-right-line" },
+    close: { icon: "ri-close-line" },
+    verticalNavPinned: { icon: "ri-record-circle-line" },
+    verticalNavUnPinned: { icon: "ri-circle-line" },
+    sectionTitlePlaceholder: { icon: "ri-subtract-line" },
   },
-}
+};
