@@ -1,6 +1,7 @@
 module.exports = {
   plugins: [
     'regex',
+    'local-rules',
   ],
   extends: [
     '@antfu/eslint-config-vue',
@@ -13,8 +14,8 @@ module.exports = {
     {
       files: ['*.vue'],
       rules: {
-        'valid-appcardcode-code-prop': 'error',
-        'valid-appcardcode-demo-sfc': 'error',
+        'local-rules/valid-appcardcode-code-prop': 'error',
+        'local-rules/valid-appcardcode-demo-sfc': 'error',
       },
     },
   ],
