@@ -1,1 +1,11 @@
-// Write your overrides
+@use './tokens';
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.v-application {
+  font-family: var(--font-body);
+}

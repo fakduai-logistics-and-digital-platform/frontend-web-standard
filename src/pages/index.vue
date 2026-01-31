@@ -1,3 +1,15 @@
+<script setup lang="ts">
+import { useSEO } from '@/composables/useSEO'
+
+// Configure SEO for this page
+useSEO({
+  title: 'Home',
+  description: 'Welcome to Fakduai - A modern Vue 3 + Vuetify admin template. Everything you need to build your next big thing starts here.',
+  keywords: ['home', 'dashboard', 'admin panel', 'vue3'],
+  // image: '/images/home-og.png', // Optional: custom OG image for this page
+})
+</script>
+
 <template>
   <div>
     <VCard class="mb-6" title="Welcome to Fakduai Template! 🚀">

@@ -48,3 +48,12 @@ Thumbs.db
 *.mov
 *.wmv
 
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+.agent/workflows/ui-ux-pro-max.md
+.shared/*
+.claude/*
+.codex/*
