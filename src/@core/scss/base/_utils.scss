@@ -48,11 +48,13 @@
     $current-map: list.nth($maps, $i);
     $current-key: list.nth($keys, $i);
     $current-val: null;
+
     @if $i == list.length($maps) {
       $current-val: $value;
     } @else {
       $current-val: $result;
     }
+
     $result: map.map-merge($current-map, ($current-key: $current-val));
   }
 

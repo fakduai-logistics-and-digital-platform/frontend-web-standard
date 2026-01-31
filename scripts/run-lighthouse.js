@@ -10,9 +10,11 @@ const PORT = 5050
 const SITE_URL = `http://localhost:${PORT}`
 
 // ตรวจสอบว่าใช้ package manager อะไร
-const packageManager = process.env.npm_execpath?.includes('pnpm') ? 'pnpm'
-  : process.env.npm_execpath?.includes('yarn') ? 'yarn'
-  : 'npm'
+const packageManager = process.env.npm_execpath?.includes('pnpm')
+  ? 'pnpm'
+  : process.env.npm_execpath?.includes('yarn')
+    ? 'yarn'
+    : 'npm'
 
 const runCommand = packageManager === 'npm' ? 'npm run' : packageManager
 

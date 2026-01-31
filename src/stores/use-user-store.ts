@@ -56,12 +56,11 @@ export const useUserStore = defineStore('UserStore', {
       this.errorGetDummyUsers = undefined
       const apiResponse = await getDummyUsers(params)
       if (apiResponse !== undefined) {
-        if (apiResponse.ok === true) {
+        if (apiResponse.ok === true)
           this.dummyUsers = apiResponse.data as UserGetResponseData
-        }
-        else {
+
+        else
           this.errorGetDummyUsers = apiResponse.error
-        }
       }
     },
   },

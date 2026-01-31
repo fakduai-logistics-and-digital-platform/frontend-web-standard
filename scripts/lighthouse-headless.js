@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { spawn } from 'node:child_process'
-import { readFile, mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import process from 'node:process'
 import { join } from 'node:path'
@@ -15,16 +15,17 @@ const JSON_REPORT = join(REPORTS_DIR, `${REPORT_BASENAME}.report.json`)
 const HTML_REPORT = join(REPORTS_DIR, `${REPORT_BASENAME}.report.html`)
 
 // ตรวจสอบว่าใช้ package manager อะไร
-const packageManager = process.env.npm_execpath?.includes('pnpm') ? 'pnpm'
-  : process.env.npm_execpath?.includes('yarn') ? 'yarn'
-  : 'npm'
+const packageManager = process.env.npm_execpath?.includes('pnpm')
+  ? 'pnpm'
+  : process.env.npm_execpath?.includes('yarn')
+    ? 'yarn'
+    : 'npm'
 
 console.log(`🚀 Starting Lighthouse Headless (using ${packageManager})...\n`)
 
 // สร้างโฟลเดอร์ reports ถ้ายังไม่มี
-if (!existsSync(REPORTS_DIR)) {
+if (!existsSync(REPORTS_DIR))
   await mkdir(REPORTS_DIR, { recursive: true })
-}
 
 // Step 1: Build
 console.log('📦 Step 1/4: Building project...')
@@ -90,10 +91,12 @@ buildProcess.on('close', (code) => {
             // อ่านและวิเคราะห์ผลลัพธ์
             try {
               await analyzeReport(JSON_REPORT)
-            } catch (error) {
+            }
+            catch (error) {
               console.error('❌ Error analyzing report:', error.message)
             }
-          } else {
+          }
+          else {
             console.error('\n❌ Lighthouse scan failed!')
           }
 
@@ -141,8 +144,10 @@ async function analyzeReport(reportPath) {
   console.log('📈 SCORES:\n')
 
   const scoreEmoji = (score) => {
-    if (score >= 0.9) return '🟢'
-    if (score >= 0.5) return '🟡'
+    if (score >= 0.9)
+      return '🟢'
+    if (score >= 0.5)
+      return '🟡'
     return '🔴'
   }
 
@@ -161,15 +166,15 @@ async function analyzeReport(reportPath) {
 
   if (opportunities.length === 0) {
     console.log('   ✅ No major opportunities found!')
-  } else {
+  }
+  else {
     opportunities.forEach((audit, index) => {
       const savings = audit.numericValue
         ? `(ประหยัด ~${(audit.numericValue / 1000).toFixed(2)}s)`
         : ''
       console.log(`   ${index + 1}. ${audit.title} ${savings}`)
-      if (audit.description) {
+      if (audit.description)
         console.log(`      → ${audit.description.replace(/<[^>]*>/g, '')}`)
-      }
     })
   }
 
@@ -177,21 +182,21 @@ async function analyzeReport(reportPath) {
   console.log('\n🔍 DIAGNOSTICS (ปัญหาที่ควรแก้):\n')
   const diagnostics = Object.values(audits)
     .filter(audit =>
-      audit.score !== null &&
-      audit.score < 1 &&
-      audit.details?.type !== 'opportunity' &&
-      audit.scoreDisplayMode === 'binary'
+      audit.score !== null
+      && audit.score < 1
+      && audit.details?.type !== 'opportunity'
+      && audit.scoreDisplayMode === 'binary',
     )
     .slice(0, 10)
 
   if (diagnostics.length === 0) {
     console.log('   ✅ No major diagnostics found!')
-  } else {
+  }
+  else {
     diagnostics.forEach((audit, index) => {
       console.log(`   ${index + 1}. ${audit.title}`)
-      if (audit.description) {
+      if (audit.description)
         console.log(`      → ${audit.description.replace(/<[^>]*>/g, '')}`)
-      }
     })
   }
 

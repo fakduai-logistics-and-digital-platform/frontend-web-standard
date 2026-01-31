@@ -17,12 +17,11 @@ export const useProductStore = defineStore('ProductStore', {
       this.errorGetProducts = undefined
       const apiResponse = await getProducts(params)
       if (apiResponse !== undefined) {
-        if (apiResponse.ok === true) {
+        if (apiResponse.ok === true)
           this.products = apiResponse.data as ProductGetResponseData
-        }
-        else {
+
+        else
           this.errorGetProducts = apiResponse.error
-        }
       }
     },
   },

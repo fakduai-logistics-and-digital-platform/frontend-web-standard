@@ -113,17 +113,17 @@ export default defineConfig({
           // Vendor chunks
           if (id.includes('node_modules')) {
             // Separate vuetify into its own chunk
-            if (id.includes('vuetify')) {
+            if (id.includes('vuetify'))
               return 'vuetify'
-            }
+
             // Separate chart libraries
-            if (id.includes('apexcharts') || id.includes('chart.js')) {
+            if (id.includes('apexcharts') || id.includes('chart.js'))
               return 'charts'
-            }
+
             // Separate tiptap editor
-            if (id.includes('@tiptap')) {
+            if (id.includes('@tiptap'))
               return 'editor'
-            }
+
             // Other vendors
             return 'vendor'
           }
