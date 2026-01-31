@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import {
+  getDummyUsers,
   getUsers,
   postUserLogin,
 } from '@/apis/user-api'
@@ -19,6 +20,9 @@ export const useUserStore = defineStore('UserStore', {
     getUserParam: {} as UserGetRequestParam,
     dataUsers: {} as UserGetResponseData | undefined,
     errorGetUsers: '' as string | undefined,
+    // DummyJSON API state
+    dummyUsers: {} as UserGetResponseData | undefined,
+    errorGetDummyUsers: '' as string | undefined,
   }),
   persist: true,
   actions: {
@@ -45,6 +49,19 @@ export const useUserStore = defineStore('UserStore', {
 
         else
           this.errorGetUsers = apiResponse.error
+      }
+    },
+    // DummyJSON API - Get Users
+    async fetchDummyUsers(params?: UserGetRequestParam) {
+      this.errorGetDummyUsers = undefined
+      const apiResponse = await getDummyUsers(params)
+      if (apiResponse !== undefined) {
+        if (apiResponse.ok === true) {
+          this.dummyUsers = apiResponse.data as UserGetResponseData
+        }
+        else {
+          this.errorGetDummyUsers = apiResponse.error
+        }
       }
     },
   },

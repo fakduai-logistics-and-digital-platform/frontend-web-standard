@@ -13,11 +13,12 @@ useSEO({
 })
 
 const headers = [
-  { title: 'ID', key: 'ID' },
-  { title: 'Username', key: 'Username' },
-  { title: 'Email', key: 'Email' },
-  { title: 'Role', key: 'RoleID' },
-  { title: 'Action', key: 'CreatedAt' },
+  { title: 'ID', key: 'id' },
+  { title: 'Image', key: 'image' },
+  { title: 'Name', key: 'firstName' },
+  { title: 'Email', key: 'email' },
+  { title: 'Role', key: 'role' },
+  { title: 'Action', key: 'action' },
 ]
 
 const limit = ref(50)
@@ -26,21 +27,21 @@ const totalRows = ref(0)
 const userStore = useUserStore()
 const isProcessing = ref(false)
 
-function updateOptions(options: any) {
+async function updateOptions(options: any) {
   page.value = options.page
   limit.value = options.itemsPerPage
+  await loadData()
 }
 
-const { getUserParam, dataUsers } = storeToRefs(userStore)
+const { dummyUsers } = storeToRefs(userStore)
 
 async function loadData() {
   isProcessing.value = true
-  getUserParam.value.pageSize = limit.value
-  getUserParam.value.page = page.value
 
-  await userStore.userGers()
+  const skip = (page.value - 1) * limit.value
+  await userStore.fetchDummyUsers({ limit: limit.value, skip })
 
-  totalRows.value = dataUsers.value?.totalRows ?? 0
+  totalRows.value = dummyUsers.value?.total ?? 0
   isProcessing.value = false
 }
 
@@ -57,18 +58,30 @@ onMounted(async () => {
     >
       <VCardtext>
         <BaseTable
-          :headers="headers" :items="dataUsers?.users ?? []" :total-items="totalRows"
+          :headers="headers" :items="dummyUsers?.users ?? []" :total-items="totalRows"
           :items-per-page="limit" :page="page" :is-loading="isProcessing" @update:options="updateOptions"
         >
           <!-- eslint-disable-next-line vue/valid-v-slot -->
-          <template #item.Username="{ item }">
-            <div class="text-h6">
-              {{ item.Username }}
+          <template #item.image="{ item }">
+            <VAvatar :image="item.image" size="40" />
+          </template>
+
+          <!-- eslint-disable-next-line vue/valid-v-slot -->
+          <template #item.firstName="{ item }">
+            <div class="text-body-1">
+              {{ item.firstName }} {{ item.lastName }}
             </div>
           </template>
 
           <!-- eslint-disable-next-line vue/valid-v-slot -->
-          <template #item.CreatedAt>
+          <template #item.role="{ item }">
+            <VChip :color="item.role === 'admin' ? 'error' : 'success'" size="small">
+              {{ item.role }}
+            </VChip>
+          </template>
+
+          <!-- eslint-disable-next-line vue/valid-v-slot -->
+          <template #item.action>
             <IconBtn size="small">
               <VTooltip activator="parent" location="top">
                 Edit User
