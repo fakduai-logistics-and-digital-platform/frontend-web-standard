@@ -40,16 +40,20 @@ const trendColor = computed(() => {
         <span class="ui-stat-card__delta">{{ props.delta }}</span>
       </VChip>
     </div>
-    <div class="ui-stat-card__value">{{ props.value }}</div>
-    <div v-if="props.helper" class="ui-stat-card__helper">{{ props.helper }}</div>
+    <div class="ui-stat-card__value">
+      {{ props.value }}
+    </div>
+    <div v-if="props.helper" class="ui-stat-card__helper">
+      {{ props.helper }}
+    </div>
   </UiCard>
 </template>
 
 <style scoped lang="scss">
 .ui-stat-card__header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-sm);
 }
 
@@ -57,23 +61,23 @@ const trendColor = computed(() => {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   font-weight: 600;
-  text-transform: uppercase;
   letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .ui-stat-card__value {
-  margin-top: var(--space-md);
   font-size: var(--text-3xl);
   font-weight: 600;
+  margin-block-start: var(--space-md);
 }
 
 .ui-stat-card__helper {
-  margin-top: var(--space-xs);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+  margin-block-start: var(--space-xs);
 }
 
 .ui-stat-card__delta {
-  margin-left: 6px;
+  margin-inline-start: 6px;
 }
 </style>

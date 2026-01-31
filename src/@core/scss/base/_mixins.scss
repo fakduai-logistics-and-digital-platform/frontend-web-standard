@@ -29,7 +29,7 @@
   #{$component} {
     // background-color: rgb(var(--v-theme-background));
     box-shadow: none !important;
-    #{$border-property}: 1px solid rgba(var(--v-border-color), var(--v-border-opacity)) if($important, !important, null);
+    #{$border-property}: 1px solid rgb(var(--v-border-color) var(--v-border-opacity)) if($important, !important, null);
   }
 }
 

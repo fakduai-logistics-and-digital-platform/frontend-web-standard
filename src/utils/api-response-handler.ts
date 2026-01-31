@@ -1,6 +1,6 @@
-import { ResponseStandard } from "@/models";
+import type { ResponseStandard } from '@/models'
 
-export const responseHandler = async (data: any, response : Response | null) => {
+export async function responseHandler(data: any, response: Response | null) {
   const responseNot200 = response?.status === 200 ? undefined : (await response?.json())
   const result: ResponseStandard = {
     ok: response?.status === 200 ? data.value.ok : responseNot200.ok,
@@ -10,7 +10,7 @@ export const responseHandler = async (data: any, response : Response | null) => 
       response?.status !== 200
         ? responseNot200.error
         : undefined,
-  };
+  }
 
-  return result;
+  return result
 }

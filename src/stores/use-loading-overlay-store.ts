@@ -1,17 +1,17 @@
-import { defineStore } from "pinia";
+import { defineStore } from 'pinia'
 
-export const useLoadingOverlayStore = defineStore("LoadingOverlayStore", {
+export const useLoadingOverlayStore = defineStore('LoadingOverlayStore', {
   state: () => ({
     isShowLoading: false,
-    message: "Loading...",
+    message: 'Loading...',
   }),
   actions: {
-    showLoading(text = "Loading...") {
-      this.message = text;
-      this.isShowLoading = true;
+    showLoading(text = 'Loading...') {
+      this.message = text
+      this.isShowLoading = true
     },
     hideLoading() {
-      this.isShowLoading = false;
+      this.isShowLoading = false
     },
   },
-});
+})

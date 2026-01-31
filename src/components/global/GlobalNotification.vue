@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { useNotificationStore } from '@/stores/use-notification-store';
-const notificationStore = useNotificationStore();
-const { isShowMessage, messageBody } = storeToRefs(notificationStore);
+import { useNotificationStore } from '@/stores/use-notification-store'
+
+const notificationStore = useNotificationStore()
+const { isShowMessage, messageBody } = storeToRefs(notificationStore)
 </script>
 
 <template>

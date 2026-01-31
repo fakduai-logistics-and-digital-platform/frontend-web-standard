@@ -11,7 +11,7 @@ interface Emit {
   (e: 'read', value: number[]): void
   (e: 'unread', value: number[]): void
   (e: 'remove', value: number): void
-  (e: 'click:notification', value: Notification): void
+  (e: 'clickNotification', value: Notification): void
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -24,7 +24,7 @@ const emit = defineEmits<Emit>()
 const isAllMarkRead = computed(() => props.notifications.some(item => item.isSeen === false),
 )
 
-const markAllReadOrUnread = () => {
+function markAllReadOrUnread() {
   const allNotificationsIds = props.notifications.map(item => item.id)
 
   if (!isAllMarkRead.value)
@@ -35,7 +35,7 @@ const markAllReadOrUnread = () => {
 
 const totalUnreadNotifications = computed(() => props.notifications.filter(item => !item.isSeen).length)
 
-const toggleRead = (notification: Notification) => {
+function toggleRead(notification: Notification) {
   if (notification.isSeen)
     emit('unread', [notification.id])
   else
@@ -119,7 +119,7 @@ const toggleRead = (notification: Notification) => {
                 lines="one"
                 min-height="66px"
                 class="list-item-hover-class py-3"
-                @click="$emit('click:notification', notification)"
+                @click="$emit('clickNotification', notification)"
               >
                 <!-- Slot: Prepend -->
                 <!-- Handles Avatar: Image, Icon, Text -->

@@ -27,7 +27,7 @@ const popperContentStyles = ref({
   top: '0px',
 })
 
-const updatePopper = async () => {
+async function updatePopper() {
   if (refPopperContainer.value !== undefined && refPopper.value !== undefined) {
     const { x, y } = await computePosition(refPopperContainer.value,
       refPopper.value, {
@@ -70,12 +70,12 @@ until(() => configStore.horizontalNavType)
 
 const isContentShown = ref(false)
 
-const showContent = () => {
+function showContent() {
   isContentShown.value = true
   updatePopper()
 }
 
-const hideContent = () => {
+function hideContent() {
   isContentShown.value = false
 }
 

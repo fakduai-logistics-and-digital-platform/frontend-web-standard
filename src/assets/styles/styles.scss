@@ -1,9 +1,9 @@
 @use './tokens';
 
 body {
-  font-family: var(--font-body);
-  color: var(--color-text);
   background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
 }
 
 .v-application {

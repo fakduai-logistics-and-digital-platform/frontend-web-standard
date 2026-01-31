@@ -4,7 +4,6 @@
 // Requirements
 // ------------------------------------------------------------------------------
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const utils = require('eslint-plugin-vue/lib/utils')
 
 function toPascalCase(str) {
@@ -13,7 +12,7 @@ function toPascalCase(str) {
     return ''
 
   return words
-    .map(word => {
+    .map((word) => {
       return word.charAt(0).toUpperCase() + word.substr(1).toLowerCase()
     })
     .join('')
@@ -21,7 +20,7 @@ function toPascalCase(str) {
 
 function findDemoElement(node) {
   let el = null
-  node.children.forEach(child => {
+  node.children.forEach((child) => {
     if (child.children && child.children.length) {
       const r = findDemoElement(child)
       if (r)

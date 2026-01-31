@@ -153,8 +153,8 @@ watch(() => props.modelValue, () => {
 
 <style lang="scss">
 .is-active {
-  border-color: rgba(var(--v-theme-primary), var(--v-border-opacity)) !important;
-  background-color: rgba(var(--v-theme-primary), var(--v-activated-opacity));
+  border-color: rgb(var(--v-theme-primary) var(--v-border-opacity)) !important;
+  background-color: rgb(var(--v-theme-primary) var(--v-activated-opacity));
   color: rgb(var(--v-theme-primary));
 }
 </style>

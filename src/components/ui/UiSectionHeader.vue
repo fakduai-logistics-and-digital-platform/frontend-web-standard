@@ -12,7 +12,9 @@ const props = withDefaults(defineProps<{
 <template>
   <div class="ui-section" :class="`ui-section--${props.align}`">
     <div class="ui-section__content">
-      <div class="ui-section__title">{{ props.title }}</div>
+      <div class="ui-section__title">
+        {{ props.title }}
+      </div>
       <div v-if="props.subtitle" class="ui-section__subtitle">
         {{ props.subtitle }}
       </div>
@@ -32,8 +34,8 @@ const props = withDefaults(defineProps<{
 }
 
 .ui-section--center {
-  text-align: center;
   flex-direction: column;
+  text-align: center;
 }
 
 .ui-section__title {
@@ -43,7 +45,7 @@ const props = withDefaults(defineProps<{
 
 .ui-section__subtitle {
   color: var(--color-text-muted);
-  margin-top: var(--space-xs);
+  margin-block-start: var(--space-xs);
 }
 
 .ui-section__actions {

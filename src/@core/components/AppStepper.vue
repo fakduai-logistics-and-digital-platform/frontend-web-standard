@@ -244,7 +244,7 @@ watchEffect(() => {
     }
 
     .stepper-chevron-indicator {
-      color: rgba(var(--v-theme-on-surface), var(--v-disabled-opacity));
+      color: rgb(var(--v-theme-on-surface) var(--v-disabled-opacity));
     }
 
     .stepper-steps-completed,
@@ -281,7 +281,7 @@ watchEffect(() => {
 
     .app-stepper-step:not(.stepper-steps-active,.stepper-steps-completed) {
       .step-number{
-        color: rgba(var(--v-theme-on-surface), var(--v-disabled-opacity));
+        color: rgb(var(--v-theme-on-surface) var(--v-disabled-opacity));
       }
     }
   }
@@ -306,9 +306,9 @@ watchEffect(() => {
         align-items: center;
         justify-content: center;
         border-radius: 0.3125rem;
-        background-color: rgba(var(--v-theme-on-surface), var(--v-hover-opacity));
+        background-color: rgb(var(--v-theme-on-surface) var(--v-hover-opacity));
         block-size: 2.5rem;
-        color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
+        color: rgb(var(--v-theme-on-surface) var(--v-high-emphasis-opacity));
         inline-size: 2.5rem;
         margin-inline-end: 0.3rem;
       }
@@ -319,13 +319,13 @@ watchEffect(() => {
       }
 
       .stepper-title {
-        color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
+        color: rgb(var(--v-theme-on-surface) var(--v-high-emphasis-opacity));
         font-size: 0.9375rem;
         line-height: 1.375rem;
       }
 
       .stepper-subtitle {
-        color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+        color: rgb(var(--v-theme-on-surface) var(--v-medium-emphasis-opacity));
         font-size: 0.8125rem;
         font-weight: 400;
         line-height: 1.25rem;
@@ -346,7 +346,7 @@ watchEffect(() => {
     .stepper-steps-completed {
       .stepper-icon-step {
         .stepper-icon {
-          background: rgba(var(--v-theme-primary), 0.16);
+          background: rgb(var(--v-theme-primary) 0.16);
           color: rgba(var(--v-theme-primary));
         }
       }
@@ -381,7 +381,7 @@ watchEffect(() => {
   &.app-stepper-icons {
     .app-stepper-step:not(.stepper-steps-active,.stepper-steps-completed) {
       .stepper-title {
-        color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
+        color: rgb(var(--v-theme-on-surface) var(--v-high-emphasis-opacity));
       }
     }
 

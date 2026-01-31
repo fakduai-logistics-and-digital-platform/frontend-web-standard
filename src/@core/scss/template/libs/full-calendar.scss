@@ -4,10 +4,10 @@
 @use "@styles/variables/vuetify.scss";
 
 body .fc {
-  --fc-today-bg-color: rgba(var(--v-theme-on-surface), 0.04);
-  --fc-border-color: rgba(var(--v-border-color), var(--v-border-opacity));
+  --fc-today-bg-color: rgb(var(--v-theme-on-surface) 0.04);
+  --fc-border-color: rgb(var(--v-border-color) var(--v-border-opacity));
   --fc-neutral-bg-color: rgb(var(--v-theme-background));
-  --fc-list-event-hover-bg-color: rgba(var(--v-theme-on-surface), 0.02);
+  --fc-list-event-hover-bg-color: rgb(var(--v-theme-on-surface) 0.02);
   --fc-page-bg-color: rgb(var(--v-theme-surface));
   --fc-event-border-color: currentcolor;
 
@@ -24,7 +24,7 @@ body .fc {
   }
 
   .fc-day-other .fc-daygrid-day-top {
-    color: rgba(var(--v-theme-on-surface), var(--v-disabled-opacity));
+    color: rgb(var(--v-theme-on-surface) var(--v-disabled-opacity));
     opacity: 1;
   }
 
@@ -33,7 +33,7 @@ body .fc {
   }
 
   .fc-col-header-cell-cushion {
-    color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
+    color: rgb(var(--v-theme-on-surface) var(--v-high-emphasis-opacity));
     font-size: .9375rem;
     font-weight: 500;
   }
@@ -86,7 +86,7 @@ body .fc {
     &:hover,
     &:focus {
       border: 1px solid rgb(var(--v-theme-secondary)) !important; 
-      background-color: rgba(var(--v-theme-secondary), var(--v-activated-opacity)) !important;
+      background-color: rgb(var(--v-theme-secondary) var(--v-activated-opacity)) !important;
     }
 
     .fc-icon{
@@ -118,14 +118,14 @@ body .fc {
     font-size: 0.8125rem;
 
     .fc-list-day-cushion.fc-cell-shaded {
-      background-color: rgba(var(--v-theme-on-surface), var(--v-hover-opacity));
-      color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
+      background-color: rgb(var(--v-theme-on-surface) var(--v-hover-opacity));
+      color: rgb(var(--v-theme-on-surface) var(--v-high-emphasis-opacity));
       font-weight: 500;
     }
 
     .fc-list-event-time,
     .fc-list-event-title {
-      color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+      color: rgb(var(--v-theme-on-surface) var(--v-medium-emphasis-opacity));
       font-size: 0.9375rem;
     }
 
@@ -138,13 +138,13 @@ body .fc {
   }
 
   .fc-timegrid-axis {
-    color: rgba(var(--v-theme-on-surface), var(--v-disabled-opacity));
+    color: rgb(var(--v-theme-on-surface) var(--v-disabled-opacity));
     font-size: .8125rem;
     text-transform: capitalize;
   }
 
   .fc-timegrid-slot-label-frame {
-    color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
+    color: rgb(var(--v-theme-on-surface) var(--v-high-emphasis-opacity));
     font-size: .8125rem;
     text-align: center;
     text-transform: uppercase;
@@ -167,7 +167,7 @@ body .fc {
         &:hover,
         &:not(.disabled):active {
           background-color: transparent;
-          color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+          color: rgb(var(--v-theme-on-surface) var(--v-medium-emphasis-opacity));
         }
 
         
@@ -192,11 +192,11 @@ body .fc {
           text-transform: capitalize;
 
           &:not(:last-child) {
-            border-inline-end: 0.0625rem solid rgba(var(--v-border-color), var(--v-border-opacity));
+            border-inline-end: 0.0625rem solid rgb(var(--v-border-color) var(--v-border-opacity));
           }
 
           &.fc-button-active {
-            background-color: rgba(var(--v-theme-primary), var(--v-activated-opacity));
+            background-color: rgb(var(--v-theme-primary) var(--v-activated-opacity));
             color: rgb(var(--v-theme-primary));
           }
         }
@@ -207,7 +207,7 @@ body .fc {
 
   .fc-toolbar-title {
     display: inline-block;
-    color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
+    color: rgb(var(--v-theme-on-surface) var(--v-high-emphasis-opacity));
     font-size: 1.5rem;
     font-weight: 500;
     line-height: 38px;
@@ -309,7 +309,7 @@ body .fc {
         inline-size: 1.5625rem;
         margin-inline-end: 1rem;
 
-        @media (max-width: 1279px) {
+        @media (width <= 1279px) {
           display: block !important;
         }
 

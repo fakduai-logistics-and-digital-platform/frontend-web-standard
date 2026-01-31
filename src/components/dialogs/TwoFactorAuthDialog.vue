@@ -37,7 +37,7 @@ const selectedMethod = ref('authApp')
 const isAuthAppDialogVisible = ref(false)
 const isSmsDialogVisible = ref(false)
 
-const openSelectedMethodDialog = () => {
+function openSelectedMethodDialog() {
   if (selectedMethod.value === 'authApp') {
     isAuthAppDialogVisible.value = true
     isSmsDialogVisible.value = false
@@ -114,11 +114,11 @@ const openSelectedMethodDialog = () => {
   </VDialog>
 
   <AddAuthenticatorAppDialog
-    v-model:isDialogVisible="isAuthAppDialogVisible"
+    v-model:is-dialog-visible="isAuthAppDialogVisible"
     :auth-code="props.authAppCode"
   />
   <EnableOneTimePasswordDialog
-    v-model:isDialogVisible="isSmsDialogVisible"
+    v-model:is-dialog-visible="isSmsDialogVisible"
     :mobile-number="props.smsCode"
   />
 </template>

@@ -69,7 +69,7 @@ const themeBackgroundImg = useGenerateImageVariant(AppSearchHeaderBgLight, AppSe
   max-inline-size: 32.125rem;
 }
 
-@media (max-width: 37.5rem) {
+@media (width <= 37.5rem) {
   .search-header {
     padding: 1.5rem !important;
   }

@@ -1,35 +1,35 @@
-// @ts-ignore
-import type { Meta, StoryObj } from "@storybook/vue3";
-import UiButton from "@/components/ui/UiButton.vue";
+// @ts-expect-error: Storybook specific types
+import type { Meta, StoryObj } from '@storybook/vue3'
+import UiButton from '@/components/ui/UiButton.vue'
 
 const meta: Meta<typeof UiButton> = {
-  title: "Components/UiButton",
+  title: 'Components/UiButton',
   component: UiButton,
   args: {
-    tone: "primary",
-    size: "md",
+    tone: 'primary',
+    size: 'md',
     block: false,
     loading: false,
     disabled: false,
   },
-};
+}
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof UiButton>;
+type Story = StoryObj<typeof UiButton>
 
 export const Primary: Story = {
   args: {
-    tone: "primary",
+    tone: 'primary',
   },
   render: (args: any) => ({
     components: { UiButton },
     setup() {
-      return { args };
+      return { args }
     },
     template: '<UiButton v-bind="args">Primary Action</UiButton>',
   }),
-};
+}
 
 export const Variants: Story = {
   render: () => ({
@@ -45,4 +45,4 @@ export const Variants: Story = {
       </div>
     `,
   }),
-};
+}

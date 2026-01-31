@@ -1,12 +1,12 @@
 <script lang="ts" setup>
 import type { Component } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { VNodeRenderer } from './VNodeRenderer'
 import { layoutConfig } from '@layouts'
 import { VerticalNavGroup, VerticalNavLink, VerticalNavSectionTitle } from '@layouts/components'
 import { useLayoutConfigStore } from '@layouts/stores/config'
 import { injectionKeyIsVerticalNavHovered } from '@layouts/symbols'
 import type { NavGroup, NavLink, NavSectionTitle, VerticalNavItems } from '@layouts/types'
+import { VNodeRenderer } from './VNodeRenderer'
 
 interface Props {
   tag?: string | Component
@@ -27,7 +27,7 @@ provide(injectionKeyIsVerticalNavHovered, isHovered)
 
 const configStore = useLayoutConfigStore()
 
-const resolveNavItemComponent = (item: NavLink | NavSectionTitle | NavGroup): unknown => {
+function resolveNavItemComponent(item: NavLink | NavSectionTitle | NavGroup): unknown {
   if ('heading' in item)
     return VerticalNavSectionTitle
   if ('children' in item)
@@ -49,7 +49,7 @@ watch(() => route.name, () => {
 const isVerticalNavScrolled = ref(false)
 const updateIsVerticalNavScrolled = (val: boolean) => isVerticalNavScrolled.value = val
 
-const handleNavScroll = (evt: Event) => {
+function handleNavScroll(evt: Event) {
   isVerticalNavScrolled.value = (evt.target as HTMLElement).scrollTop > 0
 }
 
@@ -57,14 +57,16 @@ const hideTitleAndIcon = configStore.isVerticalNavMini(isHovered)
 </script>
 
 <template>
-  <Component :is="props.tag" ref="refNav" class="layout-vertical-nav" :class="[
-    {
-      'overlay-nav': configStore.isLessThanOverlayNavBreakpoint,
-      'hovered': isHovered,
-      'visible': isOverlayNavActive,
-      'scrolled': isVerticalNavScrolled,
-    },
-  ]">
+  <Component
+    :is="props.tag" ref="refNav" class="layout-vertical-nav" :class="[
+      {
+        'overlay-nav': configStore.isLessThanOverlayNavBreakpoint,
+        'hovered': isHovered,
+        'visible': isOverlayNavActive,
+        'scrolled': isVerticalNavScrolled,
+      },
+    ]"
+  >
     <!-- 👉 Header -->
     <div class="nav-header">
       <slot name="nav-header">
@@ -79,24 +81,32 @@ const hideTitleAndIcon = configStore.isVerticalNavMini(isHovered)
         </RouterLink>
         <!-- 👉 Vertical nav actions -->
         <!-- Show toggle collapsible in >md and close button in <md -->
-        <Component :is="layoutConfig.app.iconRenderer || 'div'" v-show="configStore.isVerticalNavCollapsed"
+        <Component
+          :is="layoutConfig.app.iconRenderer || 'div'" v-show="configStore.isVerticalNavCollapsed"
           class="header-action d-none nav-unpin" :class="configStore.isVerticalNavCollapsed && 'd-lg-block'"
           v-bind="layoutConfig.icons.verticalNavUnPinned"
-          @click="configStore.isVerticalNavCollapsed = !configStore.isVerticalNavCollapsed" />
-        <Component :is="layoutConfig.app.iconRenderer || 'div'" v-show="!configStore.isVerticalNavCollapsed"
+          @click="configStore.isVerticalNavCollapsed = !configStore.isVerticalNavCollapsed"
+        />
+        <Component
+          :is="layoutConfig.app.iconRenderer || 'div'" v-show="!configStore.isVerticalNavCollapsed"
           class="header-action d-none nav-pin" :class="!configStore.isVerticalNavCollapsed && 'd-lg-block'"
           v-bind="layoutConfig.icons.verticalNavPinned"
-          @click="configStore.isVerticalNavCollapsed = !configStore.isVerticalNavCollapsed" />
-        <Component :is="layoutConfig.app.iconRenderer || 'div'" class="header-action d-lg-none"
-          v-bind="layoutConfig.icons.close" @click="toggleIsOverlayNavActive(false)" />
+          @click="configStore.isVerticalNavCollapsed = !configStore.isVerticalNavCollapsed"
+        />
+        <Component
+          :is="layoutConfig.app.iconRenderer || 'div'" class="header-action d-lg-none"
+          v-bind="layoutConfig.icons.close" @click="toggleIsOverlayNavActive(false)"
+        />
       </slot>
     </div>
     <slot name="before-nav-items">
       <div class="vertical-nav-items-shadow" />
     </slot>
     <slot name="nav-items" :update-is-vertical-nav-scrolled="updateIsVerticalNavScrolled">
-      <PerfectScrollbar :key="configStore.isAppRTL" tag="ul" class="nav-items" :options="{ wheelPropagation: false }"
-        @ps-scroll-y="handleNavScroll">
+      <PerfectScrollbar
+        :key="configStore.isAppRTL" tag="ul" class="nav-items" :options="{ wheelPropagation: false }"
+        @ps-scroll-y="handleNavScroll"
+      >
         <Component :is="resolveNavItemComponent(item)" v-for="(item, index) in navItems" :key="index" :item="item" />
       </PerfectScrollbar>
     </slot>
@@ -146,7 +156,6 @@ const hideTitleAndIcon = configStore.isVerticalNavMini(isHovered)
 
       @at-root {
         #{variables.$selector-vertical-nav-mini} .nav-header .header-action {
-
           &.nav-pin,
           &.nav-unpin {
             display: none !important;
@@ -186,7 +195,7 @@ const hideTitleAndIcon = configStore.isVerticalNavMini(isHovered)
 }
 
 // Small screen vertical nav transition
-@media (max-width:1279px) {
+@media (width <=1279px) {
   .layout-vertical-nav {
     &:not(.visible) {
       transform: translateX(-#{variables.$layout-vertical-nav-width});

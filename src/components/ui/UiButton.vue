@@ -63,8 +63,8 @@ const sizeToVuetify = {
 .ui-button {
   border-radius: var(--radius-md);
   font-weight: 600;
-  text-transform: none;
   letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 .ui-button--ghost {

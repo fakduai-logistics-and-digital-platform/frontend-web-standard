@@ -2,7 +2,6 @@
 import { useStorage } from '@vueuse/core'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { useTheme } from 'vuetify'
-import { staticPrimaryColor, staticPrimaryDarkenColor } from '@/plugins/vuetify/theme'
 import { Direction, Layout, Skins, Theme } from '@core/enums'
 import { useConfigStore } from '@core/stores/config'
 import { AppContentLayoutNav, ContentWidth } from '@layouts/enums'
@@ -25,6 +24,7 @@ import rtlDark from '@images/customizer-icons/rtl-dark.svg'
 import rtlLight from '@images/customizer-icons/rtl-light.svg'
 import wideDark from '@images/customizer-icons/wide-dark.svg'
 import wideLight from '@images/customizer-icons/wide-light.svg'
+import { staticPrimaryColor, staticPrimaryDarkenColor } from '@/plugins/vuetify/theme'
 
 const isNavDrawerOpen = ref(false)
 
@@ -245,7 +245,7 @@ watch([
 }, { deep: true, immediate: true })
 
 // remove all theme related values from localStorage
-const resetCustomizer = async () => {
+async function resetCustomizer() {
   if (isCookieHasAnyValue.value) {
     // reset themeConfig values
     vuetifyTheme.themes.value.light.colors.primary = staticPrimaryColor
@@ -382,7 +382,7 @@ const resetCustomizer = async () => {
                 :key="color.main"
                 style="
               border-radius: 0.375rem;
-              outline: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+              outline: 1px solid rgb(var(--v-border-color) var(--v-border-opacity));
               padding-block: 0.5rem;
               padding-inline: 0.625rem;"
                 class="primary-color-wrapper cursor-pointer"
@@ -400,7 +400,7 @@ const resetCustomizer = async () => {
                 class="primary-color-wrapper cursor-pointer"
                 style="
               border-radius: 0.375rem;
-              outline: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+              outline: 1px solid rgb(var(--v-border-color) var(--v-border-opacity));
               padding-block: 0.5rem;
               padding-inline: 0.625rem;"
                 :class="vuetifyTheme.current.value.colors.primary === customPrimaryColor ? 'active' : ''"
@@ -598,13 +598,13 @@ const resetCustomizer = async () => {
   }
 
   .v-label.custom-input:not(.active):hover{
-    border-color: rgba(var(--v-border-color), 0.22);
+    border-color: rgb(var(--v-border-color) 0.22);
   }
 
   .customizer-skins{
     .custom-input.active{
       .customizer-skins-icon-wrapper {
-        background-color: rgba(var(--v-global-theme-primary), var(--v-selected-opacity));
+        background-color: rgb(var(--v-global-theme-primary) var(--v-selected-opacity));
       }
     }
   }
@@ -612,7 +612,7 @@ const resetCustomizer = async () => {
   .app-customizer-primary-colors {
     .primary-color-wrapper:not(.active) {
       &:hover{
-        outline-color: rgba(var(--v-border-color), 0.22) !important;
+        outline-color: rgb(var(--v-border-color) 0.22) !important;
       }
     }
   }

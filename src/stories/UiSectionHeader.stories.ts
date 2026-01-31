@@ -1,4 +1,4 @@
-// @ts-ignore
+// @ts-expect-error: Storybook specific types
 import type { Meta, StoryObj } from '@storybook/vue3'
 import UiSectionHeader from '@/components/ui/UiSectionHeader.vue'
 import UiButton from '@/components/ui/UiButton.vue'

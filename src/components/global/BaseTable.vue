@@ -1,29 +1,30 @@
 <script setup lang="ts">
 interface Props {
-  items: any[];
-  totalItems: number;
-  headers: any[];
-  itemsPerPage: number;
-  page: number;
-  isLoading?: boolean;
-}
-
-const PAGE_LIMIT_LIST = [10, 20, 50, 100];
-
-interface Emits {
-  (e: "update:options", options: any): void;
+  items: any[]
+  totalItems: number
+  headers: any[]
+  itemsPerPage: number
+  page: number
+  isLoading?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   isLoading: false,
-});
-const emit = defineEmits<Emits>();
+})
 
-const updateOptions = (options: any) => {
-  emit("update:options", options);
-};
+const emit = defineEmits<Emits>()
 
-const perPage = ref(props.itemsPerPage);
+const PAGE_LIMIT_LIST = [10, 20, 50, 100]
+
+interface Emits {
+  (e: 'update:options', options: any): void
+}
+
+function updateOptions(options: any) {
+  emit('update:options', options)
+}
+
+const perPage = ref(props.itemsPerPage)
 </script>
 
 <template>

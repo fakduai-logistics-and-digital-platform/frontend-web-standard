@@ -2,13 +2,14 @@
 import Shepherd from 'shepherd.js'
 import { withQuery } from 'ufo'
 import type { RouteLocationRaw } from 'vue-router'
+import { useConfigStore } from '@core/stores/config'
+
 // import type { SearchResults } from '@db/app-bar-search/types'
 
 interface SearchResults {
   title: string
   children: Suggestion[]
 }
-import { useConfigStore } from '@core/stores/config'
 
 interface Suggestion {
   icon: string
@@ -95,7 +96,7 @@ const searchQuery = ref('')
 const router = useRouter()
 const searchResult = ref<SearchResults[]>([])
 
-const fetchResults = async () => {
+async function fetchResults() {
   const { data } = await useApi<any>(withQuery('/app-bar/search', { q: searchQuery.value }))
 
   searchResult.value = data.value
@@ -104,7 +105,7 @@ const fetchResults = async () => {
 watch(searchQuery, fetchResults)
 
 // 👉 redirect the selected page
-const redirectToSuggestedOrSearchedPage = (selected: Suggestion) => {
+function redirectToSuggestedOrSearchedPage(selected: Suggestion) {
   router.push(selected.url as string)
   isAppSearchBarVisible.value = false
   searchQuery.value = ''
@@ -138,7 +139,7 @@ const LazyAppBarSearch = defineAsyncComponent(() => import('@core/components/App
 
   <!-- 👉 App Bar Search -->
   <LazyAppBarSearch
-    v-model:isDialogVisible="isAppSearchBarVisible"
+    v-model:is-dialog-visible="isAppSearchBarVisible"
     :search-results="searchResult"
     @search="searchQuery = $event"
   >
@@ -234,7 +235,7 @@ const LazyAppBarSearch = defineAsyncComponent(() => import('@core/components/App
 @use "@styles/variables/vuetify.scss";
 
 .meta-key {
-  border: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border: thin solid rgb(var(--v-border-color) var(--v-border-opacity));
   border-radius: 6px;
   block-size: 1.5625rem;
   padding-block: 0.125rem;

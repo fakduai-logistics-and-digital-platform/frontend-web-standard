@@ -65,7 +65,7 @@ const isPositive = computed(() => Math.sign(props.change) === 1)
 <style lang="scss">
 .skin--bordered {
   .v-avatar {
-    border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity)) !important;
+    border: 1px solid rgb(var(--v-border-color) var(--v-border-opacity)) !important;
     box-shadow: none !important;
   }
 }

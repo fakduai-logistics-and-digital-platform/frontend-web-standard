@@ -1,10 +1,10 @@
 .sb-main {
-  min-height: 100vh;
   padding: var(--space-2xl);
   background: var(--color-bg);
   color: var(--color-text);
+  min-block-size: 100vh;
 }
 
 .sb-main .v-application__wrap {
-  min-height: auto;
+  min-block-size: auto;
 }

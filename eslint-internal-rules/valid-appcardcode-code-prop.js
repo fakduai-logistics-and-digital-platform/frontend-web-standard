@@ -4,7 +4,6 @@
 // Requirements
 // ------------------------------------------------------------------------------
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const utils = require('eslint-plugin-vue/lib/utils')
 
 function toCamelCase(str) {

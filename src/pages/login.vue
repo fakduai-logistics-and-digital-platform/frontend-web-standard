@@ -1,53 +1,54 @@
 <script setup lang="ts">
-import { VNodeRenderer } from "@layouts/components/VNodeRenderer";
-import { themeConfig } from "@themeConfig";
+import { VNodeRenderer } from '@layouts/components/VNodeRenderer'
+import { themeConfig } from '@themeConfig'
 
-import miscMaskDark from "@images/misc/misc-mask-dark.png";
-import miscMaskLight from "@images/misc/misc-mask-light.png";
-import tree1 from "@images/misc/tree1.png";
-import tree3 from "@images/misc/tree3.png";
+import miscMaskDark from '@images/misc/misc-mask-dark.png'
+import miscMaskLight from '@images/misc/misc-mask-light.png'
+import tree1 from '@images/misc/tree1.png'
+import tree3 from '@images/misc/tree3.png'
 
-import { useUserStore } from "@/stores/use-user-store";
-import { storeToRefs } from "pinia";
-import { VForm } from "vuetify/components";
+import { storeToRefs } from 'pinia'
+import { VForm } from 'vuetify/components'
+import { useUserStore } from '@/stores/use-user-store'
 
 definePage({
   meta: {
-    layout: "blank",
+    layout: 'blank',
     unauthenticatedOnly: true,
   },
-});
+})
 
-const appName = import.meta.env.VITE_API_BASE_URL
-const router = useRouter();
+const router = useRouter()
 
-const authThemeMask = useGenerateImageVariant(miscMaskLight, miscMaskDark);
+const authThemeMask = useGenerateImageVariant(miscMaskLight, miscMaskDark)
 
-const userStore = useUserStore();
-const isProcessing = ref(false);
-const { loginUser, errorLogin } = storeToRefs(userStore);
-const refLoginForm = ref<VForm>();
+const userStore = useUserStore()
+const isProcessing = ref(false)
+const { loginUser, errorLogin } = storeToRefs(userStore)
+const refLoginForm = ref<VForm>()
 
-const isPasswordVisible = ref(false);
-const isSnackbarVisible = ref(false);
-const timeoutSnackbar = ref(3000);
-const messageSnackbar = ref("");
+const isPasswordVisible = ref(false)
+const isSnackbarVisible = ref(false)
+const timeoutSnackbar = ref(3000)
+const messageSnackbar = ref('')
 
-const onClickLogin = async () => {
-  const isFormValid = await refLoginForm?.value?.validate();
-  if (!isFormValid?.valid) return;
+async function onClickLogin() {
+  const isFormValid = await refLoginForm?.value?.validate()
+  if (!isFormValid?.valid)
+    return
 
-  isProcessing.value = true;
-  isSnackbarVisible.value = false;
-  await userStore.userLogin();
+  isProcessing.value = true
+  isSnackbarVisible.value = false
+  await userStore.userLogin()
   if (errorLogin.value !== undefined) {
-    isSnackbarVisible.value = true;
-    messageSnackbar.value = errorLogin.value;
-    isProcessing.value = false;
-  } else {
-    router.push("/user-page");
+    isSnackbarVisible.value = true
+    messageSnackbar.value = errorLogin.value
+    isProcessing.value = false
   }
-};
+  else {
+    router.push('/user-page')
+  }
+}
 </script>
 
 <template>
@@ -61,7 +62,9 @@ const onClickLogin = async () => {
             {{ themeConfig.app.title.toLocaleUpperCase() }}
           </h1>
         </div>
-        <p class="mb-0 text-center">Standard System</p>
+        <p class="mb-0 text-center">
+          Standard System
+        </p>
       </VCardText>
 
       <VSnackbar
@@ -105,9 +108,11 @@ const onClickLogin = async () => {
 
               <div
                 class="d-flex align-center flex-wrap justify-space-between my-5 gap-4"
-              ></div>
+              />
 
-              <VBtn block type="submit"> Login </VBtn>
+              <VBtn block type="submit">
+                Login
+              </VBtn>
             </VCol>
           </VRow>
         </VForm>
@@ -115,13 +120,13 @@ const onClickLogin = async () => {
     </VCard>
 
     <div class="d-flex gap-x-2 auth-footer-start-tree">
-      <img class="d-none d-md-block" :src="tree3" :height="120" :width="67" />
+      <img class="d-none d-md-block" :src="tree3" :height="120" :width="67">
       <img
         class="d-none d-md-block align-self-end"
         :src="tree3"
         :height="70"
         :width="40"
-      />
+      >
     </div>
 
     <img
@@ -129,14 +134,14 @@ const onClickLogin = async () => {
       class="auth-footer-end-tree d-none d-md-block"
       :width="97"
       :height="210"
-    />
+    >
 
     <!-- bg img -->
     <img
       class="auth-footer-mask d-none d-md-block"
       :src="authThemeMask"
       height="172"
-    />
+    >
 
     <!-- Snackbar Message -->
   </div>

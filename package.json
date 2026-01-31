@@ -1,8 +1,9 @@
 {
   "name": "fakduai-vue-admin-template",
+  "type": "module",
   "version": "3.0.0",
   "private": true,
-  "type": "module",
+  "packageManager": "pnpm@8.6.2",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -73,6 +74,10 @@
     "@iconify/utils": "^2.1.13",
     "@iconify/vue": "^4.1.1",
     "@intlify/unplugin-vue-i18n": "^1.4.0",
+    "@storybook/addon-essentials": "^8.2.0",
+    "@storybook/addon-interactions": "^8.2.0",
+    "@storybook/addon-links": "^8.2.0",
+    "@storybook/vue3-vite": "^8.2.0",
     "@tiptap/extension-character-count": "^2.1.13",
     "@tiptap/extension-placeholder": "^2.1.13",
     "@tiptap/extension-subscript": "^2.1.13",
@@ -81,10 +86,6 @@
     "@types/mapbox-gl": "^2.7.16",
     "@types/node": "^20.10.5",
     "@types/webfontloader": "^1.6.35",
-    "@storybook/addon-essentials": "^8.2.0",
-    "@storybook/addon-interactions": "^8.2.0",
-    "@storybook/addon-links": "^8.2.0",
-    "@storybook/vue3-vite": "^8.2.0",
     "@typescript-eslint/eslint-plugin": "^6.16.0",
     "@typescript-eslint/parser": "^6.16.0",
     "@vitejs/plugin-vue": "^6.0.3",
@@ -111,7 +112,7 @@
     "stylelint-use-logical-spec": "^5.0.0",
     "tsx": "^4.7.0",
     "type-fest": "^4.8.3",
-    "typescript": "^5.7.0",
+    "typescript": "~5.3.3",
     "unplugin-auto-import": "^0.17.2",
     "unplugin-vue-components": "^0.26.0",
     "unplugin-vue-router": "^0.7.0",
@@ -123,19 +124,18 @@
     "vue-shepherd": "^3.0.0",
     "vue-tsc": "^2.0.0"
   },
-  "resolutions": {
-    "postcss": "^8",
-    "@tiptap/core": "^2",
-    "pug": "^3",
-    "stylelint-order": "6.0.3"
-  },
   "overrides": {
-    "postcss": "^8",
     "@tiptap/core": "^2",
+    "postcss": "^8",
     "pug": "^3",
     "stylelint-order": "6.0.3"
   },
-  "packageManager": "pnpm@8.6.2",
+  "resolutions": {
+    "@tiptap/core": "^2",
+    "postcss": "^8",
+    "pug": "^3",
+    "stylelint-order": "6.0.3"
+  },
   "msw": {
     "workerDirectory": "public"
   }

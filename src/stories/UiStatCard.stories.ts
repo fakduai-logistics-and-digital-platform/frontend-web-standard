@@ -1,4 +1,4 @@
-// @ts-ignore
+// @ts-expect-error: Storybook specific types
 import type { Meta, StoryObj } from '@storybook/vue3'
 import UiStatCard from '@/components/ui/UiStatCard.vue'
 

@@ -2,13 +2,13 @@
 import FlatPickr from 'vue-flatpickr-component'
 import { useTheme } from 'vuetify'
 
-// @ts-expect-error There won't be declaration file for it
+// @ts-expect-error: There won't be declaration file for it
 import { VField, filterFieldProps, makeVFieldProps } from 'vuetify/lib/components/VField/VField'
 
-// @ts-ignore
+// @ts-expect-error: There won't be declaration file for it
 import { VInput, makeVInputProps } from 'vuetify/lib/components/VInput/VInput'
 
-// @ts-ignore
+// @ts-expect-error: There won't be declaration file for it
 import { filterInputAttrs } from 'vuetify/lib/util/helpers'
 
 import { useConfigStore } from '@core/stores/config'
@@ -53,7 +53,7 @@ interface Emit {
   (e: 'mousedown:control', val: MouseEvent): true
   (e: 'update:focused', val: MouseEvent): true
   (e: 'update:modelValue', val: string): void
-  (e: 'click:clear', el: MouseEvent): void
+  (e: 'clickClear', el: MouseEvent): void
 }
 
 const configStore = useConfigStore()
@@ -76,13 +76,13 @@ if ((compAttrs as any).config && (compAttrs as any).config.inline) {
 }
 
 // v-field clear prop
-const onClear = (el: MouseEvent) => {
+function onClear(el: MouseEvent) {
   el.stopPropagation()
 
   nextTick(() => {
     emit('update:modelValue', '')
 
-    emit('click:clear', el)
+    emit('clickClear', el)
   })
 }
 
@@ -91,12 +91,12 @@ const vuetifyTheme = useTheme()
 const vuetifyThemesName = Object.keys(vuetifyTheme.themes.value)
 
 // Themes class added to flat-picker component for light and dark support
-const updateThemeClassInCalendar = () => {
+function updateThemeClassInCalendar() {
   // ℹ️ Flatpickr don't render it's instance in mobile and device simulator
   if (!refFlatPicker.value.fp.calendarContainer)
     return
 
-  vuetifyThemesName.forEach(t => {
+  vuetifyThemesName.forEach((t) => {
     refFlatPicker.value.fp.calendarContainer.classList.remove(`v-theme--${t}`)
   })
   refFlatPicker.value.fp.calendarContainer.classList.add(`v-theme--${vuetifyTheme.global.name.value}`)
@@ -108,7 +108,7 @@ onMounted(() => {
   updateThemeClassInCalendar()
 })
 
-const emitModelValue = (val: string) => {
+function emitModelValue(val: string) {
   emit('update:modelValue', val)
 }
 </script>
@@ -201,8 +201,8 @@ const emitModelValue = (val: string) => {
   padding-inline: var(--v-field-padding-start);
 }
 
-$heading-color: rgba(var(--v-theme-on-background), var(--v-high-emphasis-opacity));
-$body-color: rgba(var(--v-theme-on-background), var(--v-medium-emphasis-opacity));
+$heading-color: rgb(var(--v-theme-on-background) var(--v-high-emphasis-opacity));
+$body-color: rgb(var(--v-theme-on-background) var(--v-medium-emphasis-opacity));
 
 // hide the input when your picker is inline
 input[altinputclass="inlinePicker"] {
@@ -248,12 +248,12 @@ input[altinputclass="inlinePicker"] {
 
     &.today {
       border-color: transparent;
-      background-color: rgb(var(--v-theme-primary), var(--v-border-opacity));
+      background-color: rgb(var(--v-theme-primary) var(--v-border-opacity));
       color: rgba(var(--v-theme-primary));
 
       &:hover {
         border-color: transparent;
-        background-color: rgb(var(--v-theme-primary), var(--v-border-opacity));
+        background-color: rgb(var(--v-theme-primary) var(--v-border-opacity));
         color: rgba(var(--v-theme-primary));
       }
     }
@@ -270,13 +270,13 @@ input[altinputclass="inlinePicker"] {
     &.inRange,
     &.inRange:hover {
       border: none;
-      background: rgba(var(--v-theme-primary), 0.1) !important;
+      background: rgb(var(--v-theme-primary) 0.1) !important;
       box-shadow: none !important;
       color: rgb(var(--v-theme-primary));
     }
 
     &.inRange.today {
-      background: rgba(var(--v-theme-primary), 0.24) !important;
+      background: rgb(var(--v-theme-primary) 0.24) !important;
     }
 
     &.startRange {
@@ -306,13 +306,13 @@ input[altinputclass="inlinePicker"] {
     &.flatpickr-disabled,
     &.prevMonthDay:not(.startRange,.inRange),
     &.nextMonthDay:not(.endRange,.inRange) {
-      color: rgba(var(--v-theme-on-background), var(--v-disabled-opacity));
+      color: rgb(var(--v-theme-on-background) var(--v-disabled-opacity));
     }
 
     &:hover {
       border-color: transparent;
-      background: rgba(var(--v-theme-on-surface), var(--v-hover-opacity));
-      color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+      background: rgb(var(--v-theme-on-surface) var(--v-hover-opacity));
+      color: rgb(var(--v-theme-on-surface) var(--v-medium-emphasis-opacity));
     }
   }
 
@@ -332,12 +332,12 @@ input[altinputclass="inlinePicker"] {
 
     .flatpickr-prev-month,
     .flatpickr-next-month {
-      fill: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+      fill: rgb(var(--v-theme-on-surface) var(--v-medium-emphasis-opacity));
 
       svg {
         block-size: 13px;
         inline-size: 13px;
-        stroke: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+        stroke: rgb(var(--v-theme-on-surface) var(--v-medium-emphasis-opacity));
       }
 
       &:hover i,
@@ -363,7 +363,7 @@ input[altinputclass="inlinePicker"] {
 
   &.hasTime.open {
     .flatpickr-time {
-      border-color: rgba(var(--v-border-color), var(--v-border-opacity));
+      border-color: rgb(var(--v-border-color) var(--v-border-opacity));
       block-size: auto;
     }
   }

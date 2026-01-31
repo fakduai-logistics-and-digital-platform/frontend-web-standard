@@ -49,24 +49,24 @@ const isContentCollapsed = ref(props.collapsed)
 const isCardRemoved = ref(false)
 
 // stop loading
-const stopLoading = () => {
+function stopLoading() {
   $loading.value = false
 }
 
 // trigger collapse
-const triggerCollapse = () => {
+function triggerCollapse() {
   isContentCollapsed.value = !isContentCollapsed.value
   emit('collapsed', isContentCollapsed.value)
 }
 
 // trigger refresh
-const triggerRefresh = () => {
+function triggerRefresh() {
   $loading.value = true
   emit('refresh', stopLoading)
 }
 
 // trigger removal
-const triggeredRemove = () => {
+function triggeredRemove() {
   isCardRemoved.value = true
   emit('trash')
 }

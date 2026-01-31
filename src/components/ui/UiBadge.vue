@@ -40,8 +40,8 @@ const sizeToVuetify = {
 
 <style scoped lang="scss">
 .ui-badge {
-  font-weight: 600;
   border-radius: var(--radius-sm);
+  font-weight: 600;
 }
 
 .ui-badge--pill {
