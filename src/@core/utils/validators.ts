@@ -54,18 +54,17 @@ export function integerValidator(value: unknown) {
 }
 
 // 👉 Regex Validator
-export function regexValidator(value: unknown, regex: RegExp | string): string | boolean {
+export function regexValidator(value: unknown, regex: RegExp): string | boolean {
   if (isEmpty(value))
     return true
 
-  let regeX = regex
-  if (typeof regeX === 'string')
-    regeX = new RegExp(regeX)
+  const matches = (item: unknown) => {
+    regex.lastIndex = 0
 
-  if (Array.isArray(value))
-    return value.every(val => regexValidator(val, regeX))
+    return regex.test(String(item))
+  }
 
-  return regeX.test(String(value)) || 'The Regex field format is invalid'
+  return (Array.isArray(value) ? value.every(matches) : matches(value)) || 'The Regex field format is invalid'
 }
 
 // 👉 Alpha Validator

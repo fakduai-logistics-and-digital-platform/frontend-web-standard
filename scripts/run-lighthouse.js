@@ -25,7 +25,6 @@ console.log('📦 Step 1/4: Building project...')
 const buildArgs = packageManager === 'npm' ? ['run', 'build'] : ['build']
 const buildProcess = spawn(packageManager, buildArgs, {
   stdio: 'inherit',
-  shell: true,
 })
 
 buildProcess.on('close', (code) => {
@@ -41,7 +40,6 @@ buildProcess.on('close', (code) => {
   const previewArgs = packageManager === 'npm' ? ['run', 'preview'] : ['preview']
   const previewProcess = spawn(packageManager, previewArgs, {
     stdio: 'pipe',
-    shell: true,
   })
 
   let serverReady = false
@@ -68,7 +66,6 @@ buildProcess.on('close', (code) => {
         console.log(`🔍 Step 4/4: Running Lighthouse (${mode} mode)...\n`)
         const lighthouseProcess = spawn('npx', lighthouseCommand, {
           stdio: 'inherit',
-          shell: true,
         })
 
         lighthouseProcess.on('close', (lighthouseCode) => {
