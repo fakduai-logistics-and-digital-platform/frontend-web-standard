@@ -235,7 +235,7 @@ const target = join(__dirname, 'icons.css')
         }
         catch (err) {
           // Invalid icon
-          console.error(`Error parsing ${name} from ${source.dir}:`, err)
+          console.error('Error parsing %s from %s:', name, source.dir, err)
           iconSet.remove(name)
 
           return

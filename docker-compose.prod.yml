@@ -1,11 +1,14 @@
-version: '3'
-
 services:
   vue-project:
     container_name: vue-project_prod
     build:
       context: .
-      dockerfile: prod.Dockerfile
+      dockerfile: Dockerfile.prod
     image: vue-app
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
     ports:
-      - 8080:80
+      - 8080:8080

@@ -1,14 +1,14 @@
-version: '3'
-
 services:
   vue-project:
     container_name: vue-project_dev
     build:
       context: .
-      dockerfile: dev.Dockerfile
-    volumes:
-      - ./src:/app/src
-      - ./public:/app/public
+      dockerfile: Dockerfile.dev
     restart: always
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
     ports:
-      - 5173:5173
+      - 5173:8080

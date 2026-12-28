@@ -50,24 +50,30 @@ nvm use
 ### Project setup
 
 ```
-npm install
+npm install -g pnpm@8.15.9
+pnpm install --frozen-lockfile
+cp -n .env.example .env
 ```
+
+Set `VITE_API_BASE_URL` in `.env` before building. All `VITE_*` values are public.
+For a static preview use `docker compose -f docker-compose.prod.yml up --build`
+(port 8080) or `docker compose -f docker-compose.dev.yml up --build` (port 5173).
 
 ### Compiles and hot-reloads for development
 
 ```
-npm run dev
+pnpm run dev
 ```
 
 ### Compiles and minifies for production
 
 ```
-npm run build
+pnpm run build
 ```
 ### Lints and fixes files
 
 ```
-npm run lint
+pnpm run lint
 ```
 
 

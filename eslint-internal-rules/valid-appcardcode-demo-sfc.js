@@ -65,10 +65,10 @@ module.exports = {
 
         const demoNode = findDemoElement(node)
         const demoNodeSfcName = demoNode.rawName
-        const pattern = new RegExp(`Demo[a-zA-z]+${pascalCaseTitle}`)
-        const demoSfcMatch = demoNodeSfcName.search(pattern)
+        const titleIndex = demoNodeSfcName.lastIndexOf(pascalCaseTitle)
+        const prefix = demoNodeSfcName.slice(0, titleIndex)
 
-        if (demoSfcMatch !== 0) {
+        if (titleIndex < 0 || !/^Demo[a-zA-Z]+$/.test(prefix)) {
           context.report({
             node,
             loc: demoNode.loc,
