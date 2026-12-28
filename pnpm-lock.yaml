@@ -16718,7 +16718,7 @@ packages:
       scule: 1.3.0
       unplugin: 1.16.1
       vue-router: 5.0.1(pinia@3.0.4)(vue@3.5.48)
-      yaml: 2.8.2
+      yaml: 2.8.3
     transitivePeerDependencies:
       - rollup
       - vue
@@ -17276,7 +17276,7 @@ packages:
       unplugin: 2.3.11
       unplugin-utils: 0.3.1
       vue: 3.5.48(typescript@5.9.3)
-      yaml: 2.8.2
+      yaml: 2.8.3
 
   /vue-shepherd@3.0.0(vue@3.5.48):
     resolution: {integrity: sha512-e5Obzcy0pWUWl1RJjWclrfTvRALqlB5PFqKjoyVNqql8iyQJ+tK9CXN33EnJdxCeOG694Jwr/XlRdBm5O76eLw==}
@@ -17660,7 +17660,7 @@ packages:
     engines: {node: ^14.17.0 || >=16.0.0}
     dependencies:
       eslint-visitor-keys: 3.4.3
-      yaml: 2.8.2
+      yaml: 2.8.3
     dev: true
 
   /yaml@1.10.3:
@@ -17668,8 +17668,8 @@ packages:
     engines: {node: '>= 6'}
     dev: false
 
-  /yaml@2.8.2:
-    resolution: {integrity: sha512-mplynKqc1C2hTVYxd0PU2xQAc22TI1vShAYGksCCfxbn/dFwnHTNi1bvYsBTkhdUNtGIf5xNOg938rrSSYvS9A==}
+  /yaml@2.8.3:
+    resolution: {integrity: sha512-AvbaCLOO2Otw/lW5bmh9d/WEdcDFdQp2Z2ZUH3pX9U2ihyUY0nvLv7J6TrWowklRGPYbB/IuIMfYgxaCPg5Bpg==}
     engines: {node: '>= 14.6'}
     hasBin: true
 
